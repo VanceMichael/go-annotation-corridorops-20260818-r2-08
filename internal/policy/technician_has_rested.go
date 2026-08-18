@@ -13,9 +13,8 @@ func EvaluateTechnicianHasRested(ctx Context) (Result, error) {
 		return Result{}, fault.New(fault.CodeInvalid, "policy.technician_rest", "shift duration values are invalid")
 	}
 	minimum := 660
-	nightMinimum := 600
 	if ctx.Flags["night_shift"] {
-		minimum = nightMinimum
+		minimum = 720
 	}
 	if ctx.RestMinutes < minimum {
 		result := deny("technician_rest", "technician member has not completed minimum rest")

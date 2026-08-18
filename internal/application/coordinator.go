@@ -39,20 +39,14 @@ type DecisionResponse struct {
 }
 
 var evaluators = map[string]func(policy.Context) (policy.Result, error){
-	"InspectionWindowIsSafe":         policy.EvaluateInspectionWindowIsSafe,
-	"InspectionWindowDoesNotOverlap": policy.EvaluateInspectionWindowDoesNotOverlap,
-	"PlanFitsBudget":                 policy.EvaluatePlanFitsBudget,
-	"AccessSlotHasCapacity":          policy.EvaluateAccessSlotHasCapacity,
-	"PlanCanBeApproved":              policy.EvaluatePlanCanBeApproved,
-	"VehicleCanBeReserved":           policy.EvaluateVehicleCanBeReserved,
-	"TechnicianIsQualified":          policy.EvaluateTechnicianIsQualified,
-	"TechnicianHasRested": func(ctx policy.Context) (policy.Result, error) {
-		result, err := policy.EvaluateTechnicianHasRested(ctx)
-		if err != nil {
-			return policy.Result{}, err
-		}
-		return result, nil
-	},
+	"InspectionWindowIsSafe":            policy.EvaluateInspectionWindowIsSafe,
+	"InspectionWindowDoesNotOverlap":    policy.EvaluateInspectionWindowDoesNotOverlap,
+	"PlanFitsBudget":                    policy.EvaluatePlanFitsBudget,
+	"AccessSlotHasCapacity":             policy.EvaluateAccessSlotHasCapacity,
+	"PlanCanBeApproved":                 policy.EvaluatePlanCanBeApproved,
+	"VehicleCanBeReserved":              policy.EvaluateVehicleCanBeReserved,
+	"TechnicianIsQualified":             policy.EvaluateTechnicianIsQualified,
+	"TechnicianHasRested":               policy.EvaluateTechnicianHasRested,
 	"TechnicianAssignmentsDoNotOverlap": policy.EvaluateTechnicianAssignmentsDoNotOverlap,
 	"EntryPermitCanBeSubmitted":         policy.EvaluateEntryPermitCanBeSubmitted,
 	"EntryPermitCanBeActivated":         policy.EvaluateEntryPermitCanBeActivated,
